@@ -1,127 +1,27 @@
 import { motion } from 'motion/react';
-import { Filter, ChevronDown, Briefcase, Server, Database, Zap } from 'lucide-react';
+import { Filter, ChevronDown } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatedGridBackground, ParticlesBackground } from '@/components/backgrounds';
 import { TechnologyBadge } from '@/components/TechnologyBadge';
-
-type Category = 'ai' | 'fullstack' | 'backend' | 'microservices';
-type Status = 'completed' | 'in_progress' | 'prototype';
-
-interface Project {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  category: Category;
-  technologies: string[];
-  status: Status;
-  featured: boolean;
-}
-
-const categories: { value: Category; label: string; icon: typeof Zap }[] = [
-  { value: 'ai', label: 'IA', icon: Zap },
-  { value: 'fullstack', label: 'Full Stack', icon: Briefcase },
-  { value: 'backend', label: 'Backend', icon: Server },
-  { value: 'microservices', label: 'Microservicios', icon: Database },
-];
-
-const statusLabels: Record<Status, { label: string; className: string }> = {
-  completed: {
-    label: 'Completado',
-    className: 'bg-green-500/15 text-green-500 border-green-500/30',
-  },
-  in_progress: {
-    label: 'En desarrollo',
-    className: 'bg-yellow-500/15 text-yellow-500 border-yellow-500/30',
-  },
-  prototype: {
-    label: 'Prototipo',
-    className: 'bg-secondary/15 text-secondary border-secondary/30',
-  },
-};
-
-const projectCardTones: Record<Category, string> = {
-  ai: 'project-card-ai',
-  fullstack: 'project-card-fullstack',
-  backend: 'project-card-backend',
-  microservices: 'project-card-microservices',
-};
-
-const mockProjects: Project[] = [
-  {
-    id: '1',
-    slug: 'alicia',
-    title: 'Alicia',
-    summary:
-      'Asistente inteligente con arquitectura basada en eventos y procesamiento de lenguaje natural.',
-    category: 'ai',
-    technologies: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'Docker'],
-    status: 'prototype',
-    featured: true,
-  },
-  {
-    id: '2',
-    slug: 'minimarket',
-    title: 'Minimarket',
-    summary:
-      'Sistema de gestión de inventario y punto de venta con autenticación JWT y flujo de compras completo.',
-    category: 'fullstack',
-    technologies: ['Java', 'Spring Boot', 'React', 'TypeScript', 'MySQL', 'Tailwind CSS'],
-    status: 'in_progress',
-    featured: true,
-  },
-  {
-    id: '3',
-    slug: 'api-gateway',
-    title: 'API Gateway',
-    summary:
-      'Gateway de API con rate limiting, autenticación centralizada y enrutamiento dinámico.',
-    category: 'microservices',
-    technologies: ['Java', 'Spring Cloud Gateway', 'Redis', 'OAuth2', 'Kubernetes'],
-    status: 'completed',
-    featured: false,
-  },
-  {
-    id: '4',
-    slug: 'user-service',
-    title: 'User Service',
-    summary: 'Microservicio de gestión de usuarios con CQRS, Event Sourcing y pruebas de contrato.',
-    category: 'microservices',
-    technologies: ['Java', 'Spring Boot', 'Axon Framework', 'PostgreSQL', 'Kafka'],
-    status: 'completed',
-    featured: false,
-  },
-  {
-    id: '5',
-    slug: 'notification-service',
-    title: 'Notification Service',
-    summary:
-      'Servicio de notificaciones multicanal (email, push, SMS) con plantillas y cola de prioridad.',
-    category: 'backend',
-    technologies: ['Java', 'Spring Boot', 'RabbitMQ', 'Thymeleaf', 'Twilio', 'SendGrid'],
-    status: 'completed',
-    featured: false,
-  },
-  {
-    id: '6',
-    slug: 'inventory-api',
-    title: 'Inventory API',
-    summary:
-      'API RESTful para gestión de inventario con validación robusta, paginación y documentación OpenAPI.',
-    category: 'backend',
-    technologies: ['Java', 'Spring Boot', 'Spring Data JPA', 'Hibernate Validator', 'Swagger'],
-    status: 'completed',
-    featured: false,
-  },
-];
+import {
+  getAllProjects,
+  getCategories,
+  getProjectCardTone,
+  getStatusClass,
+  getStatusLabel,
+  categoriesMeta,
+  type Category,
+} from '@/data/projects';
 
 export function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
+  const allProjects = getAllProjects();
+
   const filteredProjects = useMemo(() => {
-    return mockProjects.filter((project) => {
+    return allProjects.filter((project) => {
       const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
       const matchesSearch =
         project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -129,10 +29,12 @@ export function ProjectsPage() {
         project.technologies.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchTerm]);
+  }, [selectedCategory, searchTerm, allProjects]);
 
   const featuredProjects = filteredProjects.filter((p) => p.featured);
   const otherProjects = filteredProjects.filter((p) => !p.featured);
+
+  const categories = getCategories();
 
   return (
     <div className='min-h-screen pt-16'>
@@ -175,8 +77,8 @@ export function ProjectsPage() {
               Proyectos
             </h1>
             <p className='text-body-lg text-muted-foreground max-w-2xl'>
-              Catálogo de proyectos que demuestran experiencia en backend, microservicios,
-              arquitectura de software y desarrollo full stack.
+              Catálogo de proyectos reales que demuestran experiencia en backend, microservicios,
+              arquitectura de software, desarrollo full stack, IA y mobile.
             </p>
           </motion.div>
 
@@ -285,8 +187,16 @@ export function ProjectsPage() {
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const status = statusLabels[project.status];
+function ProjectCard({
+  project,
+  index,
+}: {
+  project: ReturnType<typeof getAllProjects>[0];
+  index: number;
+}) {
+  const categoryMeta = categoriesMeta[project.category];
+  const statusClass = getStatusClass(project.status);
+  const statusLabel = getStatusLabel(project.status);
 
   return (
     <motion.article
@@ -294,13 +204,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
-      className={`card-interactive group ${projectCardTones[project.category]}`}
+      className={`card-interactive group ${getProjectCardTone(project.category)}`}
     >
+      {project.previewImage && (
+        <Link
+          to={`/proyectos/${project.slug}`}
+          className='relative mb-4 block aspect-video overflow-hidden rounded-lg'
+        >
+          <img
+            src={project.previewImage}
+            alt={`Preview de ${project.title}`}
+            className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+            loading='lazy'
+          />
+        </Link>
+      )}
       <div className='mb-3 flex items-center gap-2'>
-        <span className='tag-primary'>
-          {categories.find((c) => c.value === project.category)?.label}
-        </span>
-        <span className={`tag ${status.className}`}>{status.label}</span>
+        <span className='tag-primary'>{categoryMeta.label}</span>
+        <span className={`tag ${statusClass}`}>{statusLabel}</span>
       </div>
       <Link to={`/proyectos/${project.slug}`} className='block'>
         <h3 className='heading-sm mb-2 transition-colors group-hover:text-primary'>

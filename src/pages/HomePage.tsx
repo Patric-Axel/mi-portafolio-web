@@ -3,6 +3,13 @@ import { ArrowRight, Download, Code, Server, Database, Cloud } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { GalaxyBackground, DarkVeilBackground, AuroraBackground } from '@/components/backgrounds';
 import { TechnologyBadge } from '@/components/TechnologyBadge';
+import {
+  getFeaturedProjects,
+  categoriesMeta,
+  getProjectCardTone,
+  getStatusClass,
+  getStatusLabel,
+} from '@/data/projects';
 
 const techStack = [
   { name: 'Java', icon: Code, color: 'text-orange-500' },
@@ -13,6 +20,8 @@ const techStack = [
 ];
 
 export function HomePage() {
+  const featuredProjects = getFeaturedProjects();
+
   return (
     <div className='min-h-screen'>
       <section className='relative flex min-h-[90vh] items-center' aria-labelledby='hero-title'>
@@ -171,59 +180,57 @@ export function HomePage() {
               </Link>
             </div>
             <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-              {[
-                {
-                  title: 'Alicia',
-                  category: 'IA',
-                  description: 'Asistente inteligente con arquitectura basada en eventos.',
-                  tech: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL'],
-                  status: 'prototype',
-                },
-                {
-                  title: 'Minimarket',
-                  category: 'Full Stack',
-                  description: 'Sistema de gestión con autenticación y flujo de compras.',
-                  tech: ['Java', 'Spring Boot', 'React', 'MySQL'],
-                  status: 'in_progress',
-                },
-              ].map((project, index) => (
-                <motion.article
-                  key={project.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.1 }}
-                  className={`card-interactive group ${project.category === 'IA' ? 'project-card-ai' : 'project-card-fullstack'}`}
-                >
-                  <div className='mb-3 flex items-center gap-2'>
-                    <span className='tag-primary'>{project.category}</span>
-                    <span
-                      className={`tag ${
-                        project.status === 'prototype'
-                          ? 'tag-secondary'
-                          : project.status === 'in_progress'
-                            ? 'border-yellow-500/30 bg-yellow-500/15 text-yellow-500'
-                            : 'border-green-500/30 bg-green-500/15 text-green-500'
-                      }`}
-                    >
-                      {project.status === 'prototype'
-                        ? 'Prototipo'
-                        : project.status === 'in_progress'
-                          ? 'En desarrollo'
-                          : 'Completado'}
-                    </span>
-                  </div>
-                  <h3 className='heading-sm mb-2 transition-colors group-hover:text-primary'>
-                    {project.title}
-                  </h3>
-                  <p className='text-body text-muted-foreground mb-4'>{project.description}</p>
-                  <div className='flex flex-wrap gap-2'>
-                    {project.tech.map((t) => (
-                      <TechnologyBadge key={t} name={t} />
-                    ))}
-                  </div>
-                </motion.article>
-              ))}
+              {featuredProjects.map((project, index) => {
+                const categoryMeta = categoriesMeta[project.category];
+                const statusClass = getStatusClass(project.status);
+                const statusLabel = getStatusLabel(project.status);
+                const cardTone = getProjectCardTone(project.category);
+
+                return (
+                  <motion.article
+                    key={project.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.1 }}
+                    className={`card-interactive group ${cardTone}`}
+                  >
+                    {project.previewImage && (
+                      <Link
+                        to={`/proyectos/${project.slug}`}
+                        className='relative mb-4 block aspect-video overflow-hidden rounded-lg'
+                      >
+                        <img
+                          src={project.previewImage}
+                          alt={`Preview de ${project.title}`}
+                          className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+                          loading='lazy'
+                        />
+                      </Link>
+                    )}
+                    <div className='mb-3 flex items-center gap-2'>
+                      <span className='tag-primary'>{categoryMeta.label}</span>
+                      <span className={`tag ${statusClass}`}>{statusLabel}</span>
+                    </div>
+                    <Link to={`/proyectos/${project.slug}`} className='block'>
+                      <h3 className='heading-sm mb-2 transition-colors group-hover:text-primary'>
+                        {project.title}
+                      </h3>
+                      <p className='text-body text-muted-foreground mb-4'>{project.summary}</p>
+                    </Link>
+                    <div className='flex flex-wrap gap-2'>
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <TechnologyBadge key={tech} name={tech} />
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span className='tag text-muted-foreground'>
+                          +{project.technologies.length - 4} más
+                        </span>
+                      )}
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
           </motion.div>
         </div>
