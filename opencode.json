@@ -29,6 +29,10 @@
         "headers": {
           "Authorization": "Bearer {file:./.secrets/github-pat}"
         }
+      },
+      "vercel": {
+        "type": "remote",
+        "url": "https://mcp.vercel.com"
       }
     }
   }

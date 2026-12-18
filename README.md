@@ -55,6 +55,7 @@ opencode mcp list
 - Los valores se escriben **sin salto de línea final**: un `\n` rompe el header `Authorization` y el servidor remoto responde `400`.
 - Si ya tenés la key de NVIDIA en `~/.config/nvidia/agent.env`, copiá solo el valor a `.env`.
 - Si un MCP ya estaba en error cuando corriste el sync, guardá `opencode.json` o usá `/reload`: `{file:}` se resuelve al conectar, no al escribir el archivo.
+- `vercel` (`https://mcp.vercel.com`) usa **OAuth**, no `.env` ni token. Cada máquina hace sign-in una vez con `/mcps` → `vercel` (o `opencode mcp auth vercel` en una terminal interactiva). Las credenciales se guardan fuera del repo.
 
 Resultado esperado:
 
