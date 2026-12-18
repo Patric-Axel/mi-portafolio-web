@@ -68,10 +68,10 @@ export function HomePage() {
                   />
                 </Link>
                 <a
-                  href='/cv.pdf'
+                  href='/cv/CV_Patric_Gallegos_Optimizado.pdf'
                   className='btn-outline group'
                   download
-                  aria-label='Descargar CV (próximamente)'
+                  aria-label='Descargar CV'
                 >
                   <Download className='mr-2 h-4 w-4' aria-hidden='true' />
                   Descargar CV
@@ -268,17 +268,28 @@ export function HomePage() {
               conectar con otros desarrolladores.
             </p>
             <div className='flex flex-col items-center justify-center gap-4 sm:flex-row'>
-              <a href='mailto:patric@example.com' className='btn-primary w-full sm:w-auto'>
+              <a
+                href='mailto:patricaxelgallegosperez@gmail.com'
+                className='btn-primary w-full sm:w-auto'
+              >
                 Enviar email
                 <ArrowRight className='h-4 w-4' aria-hidden='true' />
               </a>
               <a
-                href='https://linkedin.com/in/patricgallegos'
+                href='https://www.linkedin.com/in/axelad/'
                 target='_blank'
                 rel='noopener noreferrer'
                 className='btn-outline w-full sm:w-auto'
               >
                 LinkedIn
+              </a>
+              <a
+                href='https://github.com/Patric-Axel'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='btn-outline w-full sm:w-auto'
+              >
+                GitHub
               </a>
             </div>
           </motion.div>

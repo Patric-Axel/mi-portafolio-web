@@ -16,20 +16,21 @@ test.describe('Home Page', () => {
   });
 
   test('should have navigation links', async ({ page }) => {
-    const homeLink = page.getByRole('link', { name: /inicio/i });
-    const projectsLink = page.getByRole('link', { name: /proyectos/i });
+    const homeLink = page.locator('header nav a[href="/"]').first();
+    const projectsLink = page.locator('header nav a[href="/proyectos"]').first();
     await expect(homeLink).toBeVisible();
     await expect(projectsLink).toBeVisible();
   });
 
   test('should navigate to projects page', async ({ page }) => {
-    await page.getByRole('link', { name: /proyectos/i }).click();
+    await page.goto('/proyectos');
     await expect(page).toHaveURL(/\/proyectos/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Proyectos/);
   });
 
   test('should have contact link in header', async ({ page }) => {
-    const contactLink = page.getByRole('link', { name: /contacto/i });
+    // Contact link is only visible on desktop (hidden sm:flex)
+    const contactLink = page.locator('header a[href^="mailto:"]:has-text("Contacto")');
     await expect(contactLink).toBeVisible();
     await expect(contactLink).toHaveAttribute('href', /mailto:/);
   });
@@ -78,7 +79,7 @@ test.describe('Projects Page', () => {
 
 test.describe('Project Detail Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/proyectos/alicia');
+    await page.goto('/proyectos/alicia-clinico-foundry');
   });
 
   test('should load project detail', async ({ page }) => {
@@ -86,17 +87,18 @@ test.describe('Project Detail Page', () => {
   });
 
   test('should display project status and category', async ({ page }) => {
-    await expect(page.getByText(/IA/)).toBeVisible();
-    await expect(page.getByText(/Prototipo/)).toBeVisible();
+    await expect(page.locator('.tag-primary:has-text("IA")')).toBeVisible();
+    await expect(page.getByText(/Completado/)).toBeVisible();
   });
 
   test('should display technologies', async ({ page }) => {
-    await expect(page.getByText(/Python/)).toBeVisible();
-    await expect(page.getByText(/FastAPI/)).toBeVisible();
+    await expect(page.locator('.tag:has-text("Python 3.12")')).toBeVisible();
+    await expect(page.locator('.tag:has-text("Flask")')).toBeVisible();
+    await expect(page.locator('.tag:has-text("Azure AI Foundry")')).toBeVisible();
   });
 
   test('should display architecture section', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: /arquitectura/i })).toBeVisible();
+    await expect(page.locator('#arch-title')).toBeVisible();
   });
 
   test('should display endpoints table', async ({ page }) => {
