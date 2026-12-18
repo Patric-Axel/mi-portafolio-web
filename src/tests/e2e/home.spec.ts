@@ -62,6 +62,21 @@ test.describe('Home Page', () => {
     await expect(footer.locator('a[href="https://github.com/Patric-Axel"]')).toBeVisible();
   });
 
+  test('should display profile photos', async ({ page }) => {
+    const portrait = page.getByAltText('Retrato profesional de Patric Gallegos Pérez');
+    await expect(portrait).toBeVisible();
+    await expect
+      .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+
+    const eventPhoto = page.getByAltText('Patric Gallegos en un evento de Stefanini Group');
+    await eventPhoto.scrollIntoViewIfNeeded();
+    await expect(eventPhoto).toBeVisible();
+    await expect
+      .poll(() => eventPhoto.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  });
+
   test('should display tech stack tags', async ({ page }) => {
     const techTags = page.getByRole('list').getByRole('listitem');
     await expect(techTags.first()).toBeVisible();
