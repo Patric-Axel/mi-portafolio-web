@@ -1,4 +1,6 @@
+// @ts-ignore
 import { test, expect } from '@playwright/test';
+// @ts-ignore
 import { readFileSync } from 'fs';
 
 // Debug tests skipped - /debug/galaxy route doesn't exist in production

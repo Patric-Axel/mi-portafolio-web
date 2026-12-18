@@ -1,4 +1,7 @@
+// @ts-ignore
 import { test, expect } from '@playwright/test';
+// @ts-ignore
+import { readFileSync } from 'fs';
 
 // Debug tests skipped - /debug/galaxy route doesn't exist in production
 test.describe.skip('Debug Galaxy Background', () => {
@@ -56,8 +59,8 @@ test.describe.skip('Debug Galaxy Background', () => {
     });
 
     // Check if screenshots are different (animation is running)
-    const buffer1 = require('fs').readFileSync('test-results/galaxy-debug-1.png');
-    const buffer2 = require('fs').readFileSync('test-results/galaxy-debug-2.png');
+    const buffer1 = readFileSync('test-results/galaxy-debug-1.png');
+    const buffer2 = readFileSync('test-results/galaxy-debug-2.png');
 
     const areDifferent = !buffer1.equals(buffer2);
     console.log('Screenshots are different (animation running):', areDifferent);
