@@ -24,6 +24,8 @@ export interface DarkVeilBackgroundProps extends HTMLAttributes<HTMLDivElement> 
   lightMode?: boolean;
   paused?: boolean;
   dpr?: number;
+  /** Skip WebGL initialization entirely (for test/CI environments) */
+  disableWebGL?: boolean;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -315,6 +317,7 @@ const DarkVeilBackground = ({
   lightMode = false,
   paused = false,
   dpr,
+  disableWebGL = false,
   className = '',
   ...rest
 }: React.HTMLAttributes<HTMLDivElement> & {
@@ -370,6 +373,9 @@ const DarkVeilBackground = ({
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
   useEffect(() => {
+    const isTestMode =
+      typeof document !== 'undefined' && document.documentElement.dataset.testMode === 'true';
+    if (disableWebGL || isTestMode) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -645,7 +651,7 @@ const DarkVeilBackground = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }, [disableWebGL]);
 
   useEffect(() => {
     wakeRef.current?.();

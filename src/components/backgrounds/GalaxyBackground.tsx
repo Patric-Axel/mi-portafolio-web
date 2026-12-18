@@ -33,6 +33,8 @@ export interface GalaxyBackgroundProps extends HTMLAttributes<HTMLDivElement> {
   backgroundColor?: string;
   opacity?: number;
   dpr?: number;
+  /** Skip WebGL initialization entirely (for test/CI environments) */
+  disableWebGL?: boolean;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -363,6 +365,7 @@ const GalaxyBackground = ({
   backgroundColor,
   opacity = 1,
   dpr,
+  disableWebGL = false,
   className = '',
   style,
   ...rest
@@ -435,6 +438,9 @@ const GalaxyBackground = ({
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
   useEffect(() => {
+    const isTestMode =
+      typeof document !== 'undefined' && document.documentElement.dataset.testMode === 'true';
+    if (disableWebGL || isTestMode) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {

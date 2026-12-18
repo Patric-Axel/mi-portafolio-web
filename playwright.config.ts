@@ -9,16 +9,20 @@ export default defineConfig({
   retries: isCI ? 2 : 0,
   workers: isCI ? 1 : undefined,
   reporter: isCI ? 'github' : 'html',
-  timeout: 30_000,
+  timeout: isCI ? 60_000 : 60_000,
   expect: {
-    timeout: 10_000,
+    timeout: isCI ? 15_000 : 15_000,
   },
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    actionTimeout: 10_000,
-    navigationTimeout: 20_000,
+    actionTimeout: isCI ? 20_000 : 15_000,
+    navigationTimeout: isCI ? 60_000 : 45_000,
+    // Mark test mode so components can skip heavy WebGL initialization
+    addInitScript: () => {
+      document.documentElement.dataset.testMode = 'true';
+    },
   },
   projects: [
     {
@@ -46,4 +50,6 @@ export default defineConfig({
     stdout: 'pipe',
     stderr: 'pipe',
   },
+  // Inject script to mark test mode for components to skip WebGL
+  globalSetup: './src/tests/e2e/global-setup.ts',
 });

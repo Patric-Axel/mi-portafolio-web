@@ -29,8 +29,8 @@ test.describe('Home Page', () => {
   });
 
   test('should have contact link in header', async ({ page }) => {
-    // Contact link is only visible on desktop (hidden sm:flex)
-    const contactLink = page.locator('header a[href^="mailto:"]:has-text("Contacto")');
+    // Contact link is only visible on desktop (hidden sm:flex), accessible name from aria-label
+    const contactLink = page.getByRole('link', { name: 'Contactar por email' });
     await expect(contactLink).toBeVisible();
     await expect(contactLink).toHaveAttribute('href', 'mailto:patricaxelgallegosperez@gmail.com');
   });
