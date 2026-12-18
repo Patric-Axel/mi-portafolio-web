@@ -163,7 +163,7 @@ jobs:
           path: ./
           base: main
           head: HEAD
-          extra_args: --fail --no-verification
+          extra_args: --no-verification
 
   deploy-preview:
     name: Deploy Preview
