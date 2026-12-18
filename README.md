@@ -33,6 +33,36 @@ npm ci
 npm run prepare
 ```
 
+## 🔐 Entorno y MCPs (OpenCode)
+
+Las credenciales de los MCPs no viven en `opencode.json`. Se leen de `.env` y se materializan en `.secrets/`:
+
+```bash
+# 1. Crear el archivo local (git-ignored, nunca se commitea)
+cp .env.example .env
+
+# 2. Completar los valores
+#    GITHUB_PERSONAL_ACCESS_TOKEN -> fine-grained PAT de solo lectura
+#    NVIDIA_API_KEY               -> clave del provider NVIDIA
+
+# 3. Generar .secrets/ y verificar la conexión
+npm run env:sync
+opencode mcp list
+```
+
+- `.secrets/` es **derivado**: si cambiás un token en `.env`, volvé a correr `npm run env:sync`.
+- `opencode.json` referencia `{file:./.secrets/...}`, rutas relativas al repo. Nunca rutas absolutas de máquina.
+- Los valores se escriben **sin salto de línea final**: un `\n` rompe el header `Authorization` y el servidor remoto responde `400`.
+- Si ya tenés la key de NVIDIA en `~/.config/nvidia/agent.env`, copiá solo el valor a `.env`.
+- Si un MCP ya estaba en error cuando corriste el sync, guardá `opencode.json` o usá `/reload`: `{file:}` se resuelve al conectar, no al escribir el archivo.
+
+Resultado esperado:
+
+```text
+✓ github      connected
+✓ playwright  connected
+```
+
 ## 📜 Scripts Disponibles
 
 | Comando                | Descripción                                  |
@@ -49,6 +79,7 @@ npm run prepare
 | `npm run test:watch`   | Tests en modo watch                          |
 | `npm run test:e2e`     | Tests E2E (Playwright)                       |
 | `npm run test:a11y`    | Tests de accesibilidad                       |
+| `npm run env:sync`     | Sincronizar `.secrets/` desde `.env`         |
 
 ## 🏗️ Estructura del Proyecto
 

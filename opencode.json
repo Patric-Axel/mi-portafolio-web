@@ -7,7 +7,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://integrate.api.nvidia.com/v1",
-        "apiKey": "{env:NVIDIA_API_KEY}"
+        "apiKey": "{file:./.secrets/nvidia-api-key}"
       },
       "models": {
         "nvidia/nemotron-3-ultra-550b-a55b": {
@@ -20,14 +20,14 @@
     "servers": {
       "playwright": {
         "type": "local",
-        "command": ["npx", "@playwright/mcp@latest"]
+        "command": ["npx", "--no-install", "@playwright/mcp"]
       },
       "github": {
         "type": "remote",
         "url": "https://api.githubcopilot.com/mcp/",
         "oauth": false,
         "headers": {
-          "Authorization": "Bearer {file:~/.config/opencode/.secrets/github-pat}"
+          "Authorization": "Bearer {file:./.secrets/github-pat}"
         }
       }
     }

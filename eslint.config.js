@@ -17,6 +17,7 @@ export default tseslint.config(
       'postcss.config.js',
       'vite.config.ts',
       '*.config.*',
+      'scripts/**',
       'src/tests/e2e/**',
     ],
   },

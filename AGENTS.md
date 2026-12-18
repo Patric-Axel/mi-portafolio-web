@@ -169,6 +169,7 @@ mi-portafolio/
 6. **Priorizar**: accesibilidad → rendimiento → mantenibilidad → seguridad
 7. **Ejecutar pruebas correspondientes** tras cada modificación de código
 8. **Consultar specs** (`docs/Especificaciones_Portafolio_Patric_V1.md`) como fuente de verdad antes de implementar
+9. **Credenciales de MCP vía `.env`**: viven en `.env` (local, gitignoreado) y se materializan en `.secrets/` con `npm run env:sync`. En `opencode.json` usar siempre rutas relativas (`{file:./.secrets/...}`), nunca rutas absolutas de máquina
 
 ---
 

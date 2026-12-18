@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "test:a11y": "vitest run --reporter=verbose src/tests/a11y",
     "prepare": "husky",
+    "env:sync": "node scripts/sync-env.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
