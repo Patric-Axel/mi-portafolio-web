@@ -32,7 +32,34 @@ test.describe('Home Page', () => {
     // Contact link is only visible on desktop (hidden sm:flex)
     const contactLink = page.locator('header a[href^="mailto:"]:has-text("Contacto")');
     await expect(contactLink).toBeVisible();
-    await expect(contactLink).toHaveAttribute('href', /mailto:/);
+    await expect(contactLink).toHaveAttribute('href', 'mailto:patricaxelgallegosperez@gmail.com');
+  });
+
+  test('should download CV with the expected file name', async ({ page }) => {
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('link', { name: /descargar cv/i }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('CV_Patric_Gallegos_Optimizado.pdf');
+  });
+
+  test('should expose real social links in contact and footer', async ({ page }) => {
+    const contactSection = page.locator('section[aria-labelledby="contact-title"]');
+    await expect(contactSection.locator('a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
+    await expect(
+      contactSection.locator('a[href="https://www.linkedin.com/in/axelad/"]')
+    ).toBeVisible();
+    await expect(contactSection.locator('a[href="https://github.com/Patric-Axel"]')).toBeVisible();
+
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
+    await expect(footer.locator('a[href="https://www.linkedin.com/in/axelad/"]')).toBeVisible();
+    await expect(footer.locator('a[href="https://github.com/Patric-Axel"]')).toBeVisible();
   });
 
   test('should display tech stack tags', async ({ page }) => {
@@ -129,6 +156,13 @@ test.describe('404 Page', () => {
     await expect(homeLink).toBeVisible();
     await homeLink.click();
     await expect(page).toHaveURL('/');
+  });
+
+  test('should use the real contact email', async ({ page }) => {
+    await expect(page.getByRole('link', { name: 'Contáctame' })).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
   });
 });
 

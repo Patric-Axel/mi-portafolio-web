@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Home, Search, FileQuestion } from 'lucide-react';
+import { emailHref } from '@/data/profile';
 
 export function NotFoundPage() {
   return (
@@ -38,7 +39,7 @@ export function NotFoundPage() {
 
         <p className='text-body-sm text-muted-foreground mt-8'>
           ¿Crees que esto es un error?{' '}
-          <a href='mailto:patric@example.com' className='link'>
+          <a href={emailHref} className='link'>
             Contáctame
           </a>
         </p>

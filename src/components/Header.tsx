@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Briefcase, User, Mail } from 'lucide-react';
 import { useState } from 'react';
+import { emailHref } from '@/data/profile';
 
 const navItems = [
   { href: '/', label: 'Inicio', icon: User },
@@ -45,7 +46,7 @@ export function Header() {
 
           <div className='flex items-center gap-4'>
             <a
-              href='mailto:patric@example.com'
+              href={emailHref}
               className='text-muted-foreground hidden items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground sm:flex'
               aria-label='Contactar por email'
             >
@@ -93,7 +94,7 @@ export function Header() {
                   </Link>
                 ))}
                 <a
-                  href='mailto:patric@example.com'
+                  href={emailHref}
                   onClick={() => setMobileMenuOpen(false)}
                   className='text-muted-foreground flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium hover:bg-muted hover:text-foreground'
                 >

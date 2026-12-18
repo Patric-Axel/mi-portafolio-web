@@ -3,6 +3,7 @@ import { ArrowRight, Download, Code, Server, Database, Cloud } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { GalaxyBackground, DarkVeilBackground, AuroraBackground } from '@/components/backgrounds';
 import { TechnologyBadge } from '@/components/TechnologyBadge';
+import { emailHref, profile } from '@/data/profile';
 import {
   getFeaturedProjects,
   categoriesMeta,
@@ -68,9 +69,10 @@ export function HomePage() {
                   />
                 </Link>
                 <a
-                  href='/cv/CV_Patric_Gallegos_Optimizado.pdf'
+                  href={profile.cv.url}
                   className='btn-outline group'
-                  download
+                  download={profile.cv.fileName}
+                  type='application/pdf'
                   aria-label='Descargar CV'
                 >
                   <Download className='mr-2 h-4 w-4' aria-hidden='true' />
@@ -268,15 +270,12 @@ export function HomePage() {
               conectar con otros desarrolladores.
             </p>
             <div className='flex flex-col items-center justify-center gap-4 sm:flex-row'>
-              <a
-                href='mailto:patricaxelgallegosperez@gmail.com'
-                className='btn-primary w-full sm:w-auto'
-              >
+              <a href={emailHref} className='btn-primary w-full sm:w-auto'>
                 Enviar email
                 <ArrowRight className='h-4 w-4' aria-hidden='true' />
               </a>
               <a
-                href='https://www.linkedin.com/in/axelad/'
+                href={profile.linkedinUrl}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='btn-outline w-full sm:w-auto'
@@ -284,7 +283,7 @@ export function HomePage() {
                 LinkedIn
               </a>
               <a
-                href='https://github.com/Patric-Axel'
+                href={profile.githubUrl}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='btn-outline w-full sm:w-auto'
