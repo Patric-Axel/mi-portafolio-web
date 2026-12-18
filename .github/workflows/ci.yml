@@ -149,9 +149,10 @@ jobs:
         continue-on-error: true
 
       - name: Check for secrets with TruffleHog
+        if: github.event_name == 'pull_request'
         uses: trufflesecurity/trufflehog@main
         with:
           path: ./
-          base: main
-          head: HEAD
+          base: ${{ github.base_ref }}
+          head: ${{ github.head_ref }}
           extra_args: --no-verification
