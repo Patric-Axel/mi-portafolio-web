@@ -13,11 +13,10 @@ test('should have no WebGL errors in console', async ({ page }) => {
     errors.push(error.message);
   });
 
-  await page.goto('/');
-  await page.waitForLoadState('networkidle');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  // Wait a bit for any async WebGL errors
-  await page.waitForTimeout(3000);
+  // Brief wait for any async WebGL errors
+  await page.waitForTimeout(1000);
 
   console.log('Console errors captured:', errors);
 

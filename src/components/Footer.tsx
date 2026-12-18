@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Code } from 'lucide-react';
+import { emailHref, profile } from '@/data/profile';
 
 const socialLinks = [
-  { href: 'https://github.com/patricgallegos', label: 'GitHub', icon: Github },
-  { href: 'https://linkedin.com/in/patricgallegos', label: 'LinkedIn', icon: Linkedin },
-  { href: 'mailto:patric@example.com', label: 'Email', icon: Mail },
+  { href: profile.githubUrl, label: 'GitHub', icon: Github },
+  { href: profile.linkedinUrl, label: 'LinkedIn', icon: Linkedin },
+  { href: emailHref, label: 'Email', icon: Mail },
 ];
 
 const footerNav = [

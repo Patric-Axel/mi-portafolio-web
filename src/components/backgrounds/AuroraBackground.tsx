@@ -283,6 +283,8 @@ export interface AuroraBackgroundProps {
   dpr?: number;
   className?: string;
   style?: CSSProperties;
+  /** Skip WebGL initialization entirely (for test/CI environments) */
+  disableWebGL?: boolean;
 }
 
 const AuroraBackground = ({
@@ -303,6 +305,7 @@ const AuroraBackground = ({
   lightMode = false,
   paused = false,
   dpr,
+  disableWebGL = false,
   className = '',
   style,
 }: AuroraBackgroundProps) => {
@@ -343,6 +346,9 @@ const AuroraBackground = ({
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
   useEffect(() => {
+    const isTestMode =
+      typeof document !== 'undefined' && document.documentElement.dataset.testMode === 'true';
+    if (disableWebGL || isTestMode) return;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -550,7 +556,7 @@ const AuroraBackground = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }, [disableWebGL]);
 
   useEffect(() => {
     wakeRef.current?.();

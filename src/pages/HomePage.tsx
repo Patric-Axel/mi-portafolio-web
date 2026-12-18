@@ -3,6 +3,7 @@ import { ArrowRight, Download, Code, Server, Database, Cloud } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { GalaxyBackground, DarkVeilBackground, AuroraBackground } from '@/components/backgrounds';
 import { TechnologyBadge } from '@/components/TechnologyBadge';
+import { emailHref, profile } from '@/data/profile';
 import {
   getFeaturedProjects,
   categoriesMeta,
@@ -40,66 +41,96 @@ export function HomePage() {
           />
         </div>
         <div className='container-main relative z-10'>
-          <div className='max-w-3xl'>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p className='mb-4 font-medium tracking-wide text-cyan-300'>
-                Full Stack Developer <span className='text-slate-500'>·</span>{' '}
-                <span className='text-emerald-300'>AI Solutions</span>
-              </p>
-              <h1 id='hero-title' className='heading-xl mb-6 text-balance text-foreground'>
-                Construyo sistemas <span className='gradient-text'>escalables y mantenibles</span>{' '}
-                con Java y la nube
-              </h1>
-              <p className='text-body-lg text-muted-foreground mb-8 max-w-xl'>
-                Desarrollo soluciones full stack y con inteligencia artificial, apoyándome en
-                herramientas de IA durante el proceso y validando cada resultado con criterio
-                técnico.
-              </p>
-              <div className='flex flex-wrap gap-4'>
-                <Link to='/proyectos' className='btn-primary group'>
-                  Explorar proyectos
-                  <ArrowRight
-                    className='h-4 w-4 transition-transform group-hover:translate-x-1'
-                    aria-hidden='true'
-                  />
-                </Link>
-                <a
-                  href='/cv.pdf'
-                  className='btn-outline group'
-                  download
-                  aria-label='Descargar CV (próximamente)'
-                >
-                  <Download className='mr-2 h-4 w-4' aria-hidden='true' />
-                  Descargar CV
-                </a>
-              </div>
-            </motion.div>
+          <div className='grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16'>
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <p className='mb-4 font-medium tracking-wide text-cyan-300'>
+                  Full Stack Developer <span className='text-slate-500'>·</span>{' '}
+                  <span className='text-emerald-300'>AI Solutions</span>
+                </p>
+                <h1 id='hero-title' className='heading-xl mb-6 text-balance text-foreground'>
+                  Construyo sistemas <span className='gradient-text'>escalables y mantenibles</span>{' '}
+                  con Java y la nube
+                </h1>
+                <p className='text-body-lg text-muted-foreground mb-8 max-w-xl'>
+                  Desarrollo soluciones full stack y con inteligencia artificial, apoyándome en
+                  herramientas de IA durante el proceso y validando cada resultado con criterio
+                  técnico.
+                </p>
+                <div className='flex flex-wrap gap-4'>
+                  <Link to='/proyectos' className='btn-primary group'>
+                    Explorar proyectos
+                    <ArrowRight
+                      className='h-4 w-4 transition-transform group-hover:translate-x-1'
+                      aria-hidden='true'
+                    />
+                  </Link>
+                  <a
+                    href={profile.cv.url}
+                    className='btn-outline group'
+                    download={profile.cv.fileName}
+                    type='application/pdf'
+                    aria-label='Descargar CV'
+                  >
+                    <Download className='mr-2 h-4 w-4' aria-hidden='true' />
+                    Descargar CV
+                  </a>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                className='mt-16 flex flex-wrap items-center gap-3'
+                role='list'
+                aria-label='Tecnologías principales'
+              >
+                {techStack.map(({ name, icon: Icon, color }, index) => (
+                  <motion.span
+                    key={name}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.4,
+                      ease: [0.16, 1, 0.3, 1],
+                      delay: 0.3 + index * 0.05,
+                    }}
+                    className='flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-4 py-2 text-sm font-medium'
+                    role='listitem'
+                  >
+                    <Icon className={`h-4 w-4 ${color}`} aria-hidden='true' />
+                    {name}
+                  </motion.span>
+                ))}
+              </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className='mt-16 flex flex-wrap items-center gap-3'
-              role='list'
-              aria-label='Tecnologías principales'
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+              className='relative mx-auto w-full max-w-[280px] sm:max-w-xs lg:mx-0 lg:w-80 lg:max-w-none'
             >
-              {techStack.map(({ name, icon: Icon, color }, index) => (
-                <motion.span
-                  key={name}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 + index * 0.05 }}
-                  className='flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-4 py-2 text-sm font-medium'
-                  role='listitem'
-                >
-                  <Icon className={`h-4 w-4 ${color}`} aria-hidden='true' />
-                  {name}
-                </motion.span>
-              ))}
+              <div
+                className='absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-blue-500/30 via-violet-500/20 to-cyan-400/25 blur-2xl'
+                aria-hidden='true'
+              />
+              <div className='relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-2 shadow-2xl shadow-blue-500/10 backdrop-blur-sm'>
+                <img
+                  src={profile.photos.portrait.src}
+                  alt={profile.photos.portrait.alt}
+                  width={800}
+                  height={1055}
+                  className='h-auto w-full rounded-2xl object-cover'
+                  loading='eager'
+                  decoding='async'
+                />
+              </div>
             </motion.div>
           </div>
         </div>
@@ -155,6 +186,26 @@ export function HomePage() {
                 valoren la calidad del código, la automatización y la entrega continua.
               </p>
             </div>
+
+            <motion.figure
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              className='mx-auto mt-10 max-w-md'
+            >
+              <div className='overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 p-2 shadow-xl shadow-violet-500/10'>
+                <img
+                  src={profile.photos.event.src}
+                  alt={profile.photos.event.alt}
+                  width={1080}
+                  height={594}
+                  className='h-auto w-full rounded-xl object-cover'
+                  loading='lazy'
+                  decoding='async'
+                />
+              </div>
+            </motion.figure>
           </motion.div>
         </div>
       </section>
@@ -268,17 +319,25 @@ export function HomePage() {
               conectar con otros desarrolladores.
             </p>
             <div className='flex flex-col items-center justify-center gap-4 sm:flex-row'>
-              <a href='mailto:patric@example.com' className='btn-primary w-full sm:w-auto'>
+              <a href={emailHref} className='btn-primary w-full sm:w-auto'>
                 Enviar email
                 <ArrowRight className='h-4 w-4' aria-hidden='true' />
               </a>
               <a
-                href='https://linkedin.com/in/patricgallegos'
+                href={profile.linkedinUrl}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='btn-outline w-full sm:w-auto'
               >
                 LinkedIn
+              </a>
+              <a
+                href={profile.githubUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='btn-outline w-full sm:w-auto'
+              >
+                GitHub
               </a>
             </div>
           </motion.div>

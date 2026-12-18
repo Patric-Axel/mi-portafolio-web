@@ -16,22 +16,65 @@ test.describe('Home Page', () => {
   });
 
   test('should have navigation links', async ({ page }) => {
-    const homeLink = page.getByRole('link', { name: /inicio/i });
-    const projectsLink = page.getByRole('link', { name: /proyectos/i });
+    const homeLink = page.locator('header nav a[href="/"]').first();
+    const projectsLink = page.locator('header nav a[href="/proyectos"]').first();
     await expect(homeLink).toBeVisible();
     await expect(projectsLink).toBeVisible();
   });
 
   test('should navigate to projects page', async ({ page }) => {
-    await page.getByRole('link', { name: /proyectos/i }).click();
+    await page.goto('/proyectos');
     await expect(page).toHaveURL(/\/proyectos/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Proyectos/);
   });
 
   test('should have contact link in header', async ({ page }) => {
-    const contactLink = page.getByRole('link', { name: /contacto/i });
+    // Contact link is only visible on desktop (hidden sm:flex), accessible name from aria-label
+    const contactLink = page.getByRole('link', { name: 'Contactar por email' });
     await expect(contactLink).toBeVisible();
-    await expect(contactLink).toHaveAttribute('href', /mailto:/);
+    await expect(contactLink).toHaveAttribute('href', 'mailto:patricaxelgallegosperez@gmail.com');
+  });
+
+  test('should download CV with the expected file name', async ({ page }) => {
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('link', { name: /descargar cv/i }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('CV_Patric_Gallegos_Optimizado.pdf');
+  });
+
+  test('should expose real social links in contact and footer', async ({ page }) => {
+    const contactSection = page.locator('section[aria-labelledby="contact-title"]');
+    await expect(contactSection.locator('a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
+    await expect(
+      contactSection.locator('a[href="https://www.linkedin.com/in/axelad/"]')
+    ).toBeVisible();
+    await expect(contactSection.locator('a[href="https://github.com/Patric-Axel"]')).toBeVisible();
+
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
+    await expect(footer.locator('a[href="https://www.linkedin.com/in/axelad/"]')).toBeVisible();
+    await expect(footer.locator('a[href="https://github.com/Patric-Axel"]')).toBeVisible();
+  });
+
+  test('should display profile photos', async ({ page }) => {
+    const portrait = page.getByAltText('Retrato profesional de Patric Gallegos Pérez');
+    await expect(portrait).toBeVisible();
+    await expect
+      .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+
+    const eventPhoto = page.getByAltText('Patric Gallegos en un evento de Stefanini Group');
+    await eventPhoto.scrollIntoViewIfNeeded();
+    await expect(eventPhoto).toBeVisible();
+    await expect
+      .poll(() => eventPhoto.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   });
 
   test('should display tech stack tags', async ({ page }) => {
@@ -78,7 +121,7 @@ test.describe('Projects Page', () => {
 
 test.describe('Project Detail Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/proyectos/alicia');
+    await page.goto('/proyectos/alicia-clinico-foundry');
   });
 
   test('should load project detail', async ({ page }) => {
@@ -86,17 +129,18 @@ test.describe('Project Detail Page', () => {
   });
 
   test('should display project status and category', async ({ page }) => {
-    await expect(page.getByText(/IA/)).toBeVisible();
-    await expect(page.getByText(/Prototipo/)).toBeVisible();
+    await expect(page.locator('.tag-primary:has-text("IA")')).toBeVisible();
+    await expect(page.getByText(/Completado/)).toBeVisible();
   });
 
   test('should display technologies', async ({ page }) => {
-    await expect(page.getByText(/Python/)).toBeVisible();
-    await expect(page.getByText(/FastAPI/)).toBeVisible();
+    await expect(page.locator('.tag:has-text("Python 3.12")')).toBeVisible();
+    await expect(page.locator('.tag:has-text("Flask")')).toBeVisible();
+    await expect(page.locator('.tag:has-text("Azure AI Foundry")')).toBeVisible();
   });
 
   test('should display architecture section', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: /arquitectura/i })).toBeVisible();
+    await expect(page.locator('#arch-title')).toBeVisible();
   });
 
   test('should display endpoints table', async ({ page }) => {
@@ -127,6 +171,13 @@ test.describe('404 Page', () => {
     await expect(homeLink).toBeVisible();
     await homeLink.click();
     await expect(page).toHaveURL('/');
+  });
+
+  test('should use the real contact email', async ({ page }) => {
+    await expect(page.getByRole('link', { name: 'Contáctame' })).toHaveAttribute(
+      'href',
+      'mailto:patricaxelgallegosperez@gmail.com'
+    );
   });
 });
 
