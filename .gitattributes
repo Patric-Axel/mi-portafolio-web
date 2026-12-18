@@ -1,0 +1,7 @@
+# Normalize line endings to LF in the index and the working tree on every OS.
+# Overrides core.autocrlf=true, so Windows checkouts stop reporting CRLF/LF
+# churn and `npm run format:check` passes everywhere.
+* text=auto eol=lf
+
+*.png binary
+*.pdf binary
