@@ -180,6 +180,9 @@ jobs:
           name: dist
           path: dist/
 
+      - name: Remove Vercel config cache
+        run: rm -rf .vercel
+
       - name: Deploy to Vercel Preview
         uses: amondnet/vercel-action@v25
         with:
@@ -204,6 +207,9 @@ jobs:
         with:
           name: dist
           path: dist/
+
+      - name: Remove Vercel config cache
+        run: rm -rf .vercel
 
       - name: Deploy to Vercel Production
         uses: amondnet/vercel-action@v25
